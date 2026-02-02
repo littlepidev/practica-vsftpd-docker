@@ -1,0 +1,15 @@
+services:
+  vsftpd:
+    build: .
+    container_name: vsftpd_server
+    ports:
+      - "21:21"
+      - "21100-21110:21100-21110"
+    environment:
+      - FTP_USER=alumno
+      - FTP_PASS=alumno123
+    volumes:
+      - ./ftpdata:/home/vsftpd
+      - ./certs/vsftpd.crt:/etc/ssl/certs/vsftpd.crt:ro
+      - ./certs/vsftpd.key:/etc/ssl/private/vsftpd.key:ro
+    restart: unless-stopped
